@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://b848td2hgrwl0" path="res://scenes/moon.gd" id="1_530pw"]
 [ext_resource type="Texture2D" uid="uid://cd534631i2fy5" path="res://assets/moon_placeholder_no_anim.png" id="2_q6it2"]
 
-[node name="Moon" type="CharacterBody2D" unique_id=1212047423]
+[node name="Moon" type="CharacterBody2D" unique_id=1212047423 groups=["moon"]]
+process_mode = 1
 script = ExtResource("1_530pw")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=63466788]
