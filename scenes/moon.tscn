@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://yj12djp3vko0"]
+
+[ext_resource type="Script" uid="uid://b848td2hgrwl0" path="res://scenes/moon.gd" id="1_530pw"]
+[ext_resource type="Texture2D" uid="uid://cd534631i2fy5" path="res://assets/moon_placeholder_no_anim.png" id="2_q6it2"]
+
+[node name="Moon" type="CharacterBody2D" unique_id=1212047423 groups=["moon"]]
+process_mode = 1
+script = ExtResource("1_530pw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=63466788]
+texture = ExtResource("2_q6it2")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=2049314899]
+position = Vector2(-13, 0)
+polygon = PackedVector2Array(0, -4, 3, -9, 9, -13, 22, -14, 23, -12, 17, -8, 10, -2, 10, 3, 12, 6, 24, 12, 24, 13, 9, 13, 2, 8, 0, 5)

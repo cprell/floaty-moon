@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dwsj8tmd11i2h"]
+
+[ext_resource type="Texture2D" uid="uid://ysglktnn2bbu" path="res://assets/pipe_placeholder.png" id="1_7ukg5"]
+[ext_resource type="Script" uid="uid://5j726j6f1xy8" path="res://scenes/obstacle.gd" id="1_drdry"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3xr6u"]
+size = Vector2(30, 318)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ukg5"]
+size = Vector2(30, 318)
+
+[node name="Obstacle" type="Area2D" unique_id=1393813898]
+process_mode = 1
+script = ExtResource("1_drdry")
+
+[node name="TopSprite" type="Sprite2D" parent="." unique_id=1588577609]
+position = Vector2(0, 39)
+texture = ExtResource("1_7ukg5")
+flip_v = true
+
+[node name="BottomSprite" type="Sprite2D" parent="." unique_id=1525356643]
+position = Vector2(0, 411)
+texture = ExtResource("1_7ukg5")
+
+[node name="TopCollision" type="CollisionShape2D" parent="." unique_id=2072791036]
+position = Vector2(0, 38)
+shape = SubResource("RectangleShape2D_3xr6u")
+
+[node name="BottomCollision" type="CollisionShape2D" parent="." unique_id=365414976]
+position = Vector2(0, 412)
+shape = SubResource("RectangleShape2D_7ukg5")
