@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dwsj8tmd11i2h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3xr6u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ukg5"]
+
+[node name="Obstacle" type="Area2D" unique_id=1393813898]
+
+[node name="TopSprite" type="Sprite2D" parent="." unique_id=1588577609]
+
+[node name="BottomSprite" type="Sprite2D" parent="." unique_id=1525356643]
+
+[node name="TopCollision" type="CollisionShape2D" parent="." unique_id=2072791036]
+shape = SubResource("RectangleShape2D_3xr6u")
+
+[node name="BottomCollision" type="CollisionShape2D" parent="." unique_id=365414976]
+shape = SubResource("RectangleShape2D_7ukg5")
