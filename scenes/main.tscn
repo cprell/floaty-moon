@@ -5,12 +5,16 @@
 [ext_resource type="PackedScene" uid="uid://daq7pfiarir0b" path="res://scenes/floor.tscn" id="3_sugp2"]
 [ext_resource type="Theme" uid="uid://c53p6st80t2ql" path="res://assets/themes/theme.tres" id="4_tbgi4"]
 [ext_resource type="Script" uid="uid://blwvs7e5ggf1i" path="res://scenes/hud.gd" id="4_tefeu"]
+[ext_resource type="FontFile" uid="uid://t68vt6xm41a2" path="res://assets/fonts/monogram.ttf" id="6_eb6dy"]
 [ext_resource type="Texture2D" uid="uid://bkssc6jcxvo6k" path="res://assets/bg.png" id="6_tefeu"]
 [ext_resource type="AudioStream" uid="uid://b6ljci0tr21aa" path="res://assets/music/001.ogg" id="7_choun"]
 [ext_resource type="AudioStream" uid="uid://cufgww5bkndet" path="res://assets/music/002.ogg" id="8_ya4ey"]
 [ext_resource type="AudioStream" uid="uid://b00eh7lx4hbx3" path="res://assets/music/003.ogg" id="9_eb6dy"]
 [ext_resource type="AudioStream" uid="uid://bdqhvmbvbdr7a" path="res://assets/music/004.ogg" id="10_trceg"]
 [ext_resource type="Script" uid="uid://cxp6gj8vphe1p" path="res://scenes/music.gd" id="11_ya4ey"]
+
+[sub_resource type="Theme" id="Theme_ya4ey"]
+default_font = ExtResource("6_eb6dy")
 
 [sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_tefeu"]
 stream_count = 4
@@ -23,7 +27,7 @@ stream_2/volume = -7.2
 stream_3/stream = ExtResource("10_trceg")
 stream_3/volume = -8.8
 
-[node name="Main" type="Node2D" unique_id=294225253 node_paths=PackedStringArray("timer", "moon", "hud", "difficulty_timer", "run_timer")]
+[node name="Main" type="Node2D" unique_id=294225253 node_paths=PackedStringArray("timer", "moon", "hud", "difficulty_timer", "run_timer", "start_label")]
 process_mode = 3
 script = ExtResource("1_o5qli")
 timer = NodePath("Timer")
@@ -31,6 +35,7 @@ moon = NodePath("Moon")
 hud = NodePath("HUD")
 difficulty_timer = NodePath("DifficultyTimer")
 run_timer = NodePath("RunTimer")
+start_label = NodePath("HUD/Start")
 
 [node name="Moon" parent="." unique_id=1212047423 instance=ExtResource("2_0wfyh")]
 position = Vector2(30, 90)
@@ -78,6 +83,26 @@ text = "Time: 0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Start" type="Label" parent="HUD" unique_id=616373562]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -37.0
+offset_right = 80.0
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_ya4ey")
+text = "Press SPACE to start!
+
+Space = Up
+CTRL  = Down"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="RunTimer" type="Timer" parent="." unique_id=1298597743]
 process_mode = 1
 autostart = true
@@ -93,6 +118,7 @@ position = Vector2(160, 91)
 texture = ExtResource("6_tefeu")
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1733397470]
+process_mode = 1
 stream = SubResource("AudioStreamSynchronized_tefeu")
 bus = &"Music"
 script = ExtResource("11_ya4ey")
