@@ -7,6 +7,7 @@ const Obstacle = preload("res://scenes/obstacle.tscn")
 @export var hud: CanvasLayer
 @export var difficulty_timer: Timer
 @export var run_timer: Timer
+@export var start_label: Label
 
 enum GameState {
 	PLAYING,
@@ -42,10 +43,12 @@ func set_state(_state: GameState):
 		GameState.READY:
 			get_tree().paused = true
 		GameState.PLAYING:
+			start_label.hide()
 			reset_game()
 			get_tree().paused = false
 			spawn_obstacle()
 		GameState.GAME_OVER:
+			start_label.show()
 			get_tree().paused = true
 
 
@@ -72,7 +75,6 @@ func spawn_obstacle():
 
 
 func on_obstacle_hit():
-	print("Obstacle hit!")
 	game_over()
 
 
