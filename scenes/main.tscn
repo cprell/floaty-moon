@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://daq7pfiarir0b" path="res://scenes/floor.tscn" id="3_sugp2"]
 [ext_resource type="Theme" uid="uid://c53p6st80t2ql" path="res://assets/themes/theme.tres" id="4_tbgi4"]
 [ext_resource type="Script" uid="uid://blwvs7e5ggf1i" path="res://scenes/hud.gd" id="4_tefeu"]
+[ext_resource type="Texture2D" uid="uid://bkssc6jcxvo6k" path="res://assets/bg.png" id="6_tefeu"]
 
 [node name="Main" type="Node2D" unique_id=294225253 node_paths=PackedStringArray("timer", "moon", "hud", "difficulty_timer", "run_timer")]
 process_mode = 3
@@ -64,3 +65,13 @@ vertical_alignment = 1
 [node name="RunTimer" type="Timer" parent="." unique_id=1298597743]
 process_mode = 1
 autostart = true
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=63207441]
+process_mode = 3
+z_index = -10
+repeat_size = Vector2(320, 0)
+autoscroll = Vector2(-20, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=504159890]
+position = Vector2(160, 91)
+texture = ExtResource("6_tefeu")
