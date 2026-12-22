@@ -3,12 +3,17 @@
 [ext_resource type="Script" uid="uid://h0wiarwgf4t" path="res://scenes/main.gd" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://yj12djp3vko0" path="res://scenes/moon.tscn" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://daq7pfiarir0b" path="res://scenes/floor.tscn" id="3_sugp2"]
+[ext_resource type="Theme" uid="uid://c53p6st80t2ql" path="res://assets/themes/theme.tres" id="4_tbgi4"]
+[ext_resource type="Script" uid="uid://blwvs7e5ggf1i" path="res://scenes/hud.gd" id="4_tefeu"]
 
-[node name="Main" type="Node2D" unique_id=294225253 node_paths=PackedStringArray("timer", "moon")]
+[node name="Main" type="Node2D" unique_id=294225253 node_paths=PackedStringArray("timer", "moon", "hud", "difficulty_timer", "run_timer")]
 process_mode = 3
 script = ExtResource("1_o5qli")
 timer = NodePath("Timer")
 moon = NodePath("Moon")
+hud = NodePath("HUD")
+difficulty_timer = NodePath("DifficultyTimer")
+run_timer = NodePath("RunTimer")
 
 [node name="Moon" parent="." unique_id=1212047423 instance=ExtResource("2_0wfyh")]
 position = Vector2(30, 90)
@@ -26,4 +31,36 @@ position = Vector2(10, -11)
 
 [node name="DifficultyTimer" type="Timer" parent="." unique_id=1898586336]
 wait_time = 4.0
+autostart = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=6460366 node_paths=PackedStringArray("score", "time")]
+script = ExtResource("4_tefeu")
+score = NodePath("Score")
+time = NodePath("Time")
+
+[node name="Score" type="Label" parent="HUD" unique_id=751164226]
+offset_left = 5.0
+offset_right = 53.0
+offset_bottom = 23.0
+theme = ExtResource("4_tbgi4")
+text = "Score: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Time" type="Label" parent="HUD" unique_id=1885736058]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -53.0
+offset_right = -5.0
+offset_bottom = 23.0
+grow_horizontal = 0
+size_flags_horizontal = 4
+theme = ExtResource("4_tbgi4")
+text = "Time: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RunTimer" type="Timer" parent="." unique_id=1298597743]
+process_mode = 1
 autostart = true

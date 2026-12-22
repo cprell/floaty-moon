@@ -9,9 +9,13 @@ size = Vector2(30, 318)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7ukg5"]
 size = Vector2(30, 318)
 
-[node name="Obstacle" type="Area2D" unique_id=1393813898]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_drdry"]
+size = Vector2(20, 108)
+
+[node name="Obstacle" type="Area2D" unique_id=1393813898 node_paths=PackedStringArray("gate_passed_collider")]
 process_mode = 1
 script = ExtResource("1_drdry")
+gate_passed_collider = NodePath("ScoreCollider")
 
 [node name="TopSprite" type="Sprite2D" parent="." unique_id=1588577609]
 position = Vector2(0, 39)
@@ -29,3 +33,10 @@ shape = SubResource("RectangleShape2D_3xr6u")
 [node name="BottomCollision" type="CollisionShape2D" parent="." unique_id=365414976]
 position = Vector2(0, 412)
 shape = SubResource("RectangleShape2D_7ukg5")
+
+[node name="ScoreCollider" type="Area2D" parent="." unique_id=742889141]
+position = Vector2(28, 228)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreCollider" unique_id=1435545173]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_drdry")

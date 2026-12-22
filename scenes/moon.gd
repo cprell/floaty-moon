@@ -4,8 +4,8 @@ extends CharacterBody2D
 @export var gravity := 200.0
 @export var thrust := 400.0
 @export var anti_thrust := 190.0
-@export var max_fall := 140.0
-@export var max_rise := 200.0
+@export var max_fall := 160.0
+@export var max_rise := 220.0
 
 func _physics_process(delta: float):
 	var acceleration := gravity
