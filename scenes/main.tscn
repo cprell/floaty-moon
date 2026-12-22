@@ -6,6 +6,22 @@
 [ext_resource type="Theme" uid="uid://c53p6st80t2ql" path="res://assets/themes/theme.tres" id="4_tbgi4"]
 [ext_resource type="Script" uid="uid://blwvs7e5ggf1i" path="res://scenes/hud.gd" id="4_tefeu"]
 [ext_resource type="Texture2D" uid="uid://bkssc6jcxvo6k" path="res://assets/bg.png" id="6_tefeu"]
+[ext_resource type="AudioStream" uid="uid://b6ljci0tr21aa" path="res://assets/music/001.ogg" id="7_choun"]
+[ext_resource type="AudioStream" uid="uid://cufgww5bkndet" path="res://assets/music/002.ogg" id="8_ya4ey"]
+[ext_resource type="AudioStream" uid="uid://b00eh7lx4hbx3" path="res://assets/music/003.ogg" id="9_eb6dy"]
+[ext_resource type="AudioStream" uid="uid://bdqhvmbvbdr7a" path="res://assets/music/004.ogg" id="10_trceg"]
+[ext_resource type="Script" uid="uid://cxp6gj8vphe1p" path="res://scenes/music.gd" id="11_ya4ey"]
+
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_tefeu"]
+stream_count = 4
+stream_0/stream = ExtResource("7_choun")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("8_ya4ey")
+stream_1/volume = -6.4
+stream_2/stream = ExtResource("9_eb6dy")
+stream_2/volume = -7.2
+stream_3/stream = ExtResource("10_trceg")
+stream_3/volume = -8.8
 
 [node name="Main" type="Node2D" unique_id=294225253 node_paths=PackedStringArray("timer", "moon", "hud", "difficulty_timer", "run_timer")]
 process_mode = 3
@@ -75,3 +91,8 @@ autoscroll = Vector2(-20, 0)
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=504159890]
 position = Vector2(160, 91)
 texture = ExtResource("6_tefeu")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1733397470]
+stream = SubResource("AudioStreamSynchronized_tefeu")
+bus = &"Music"
+script = ExtResource("11_ya4ey")

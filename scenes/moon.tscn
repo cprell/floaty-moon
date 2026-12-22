@@ -20,7 +20,9 @@ polygon = PackedVector2Array(0, -4, 3, -9, 6, -12, 12, -14, 22, -14, 23, -12, 17
 
 [node name="ThrustSound" type="AudioStreamPlayer" parent="." unique_id=701061029]
 stream = ExtResource("3_fyi6v")
+bus = &"SFX"
 
 [node name="ThrustSoundInitial" type="AudioStreamPlayer" parent="." unique_id=145745199]
 stream = ExtResource("4_7l7dh")
 volume_db = -6.0
+bus = &"SFX"
