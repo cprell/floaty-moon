@@ -2,10 +2,14 @@
 
 [ext_resource type="Script" uid="uid://b848td2hgrwl0" path="res://scenes/moon.gd" id="1_530pw"]
 [ext_resource type="Texture2D" uid="uid://cd534631i2fy5" path="res://assets/moon_placeholder_no_anim.png" id="2_q6it2"]
+[ext_resource type="AudioStream" uid="uid://br0ogg4hkxvll" path="res://assets/sfx/thrust.wav" id="3_fyi6v"]
+[ext_resource type="AudioStream" uid="uid://cf5rdhbgvneue" path="res://assets/sfx/thrust_initial.wav" id="4_7l7dh"]
 
-[node name="Moon" type="CharacterBody2D" unique_id=1212047423 groups=["moon"]]
+[node name="Moon" type="CharacterBody2D" unique_id=1212047423 node_paths=PackedStringArray("thrust_sound", "thrust_sound_initial") groups=["moon"]]
 process_mode = 1
 script = ExtResource("1_530pw")
+thrust_sound = NodePath("ThrustSound")
+thrust_sound_initial = NodePath("ThrustSoundInitial")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=63466788]
 texture = ExtResource("2_q6it2")
@@ -13,3 +17,10 @@ texture = ExtResource("2_q6it2")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=2049314899]
 position = Vector2(-13, 0)
 polygon = PackedVector2Array(0, -4, 3, -9, 6, -12, 12, -14, 22, -14, 23, -12, 17, -8, 10, -2, 10, 3, 12, 6, 24, 12, 24, 13, 9, 13, 3, 9, 0, 5)
+
+[node name="ThrustSound" type="AudioStreamPlayer" parent="." unique_id=701061029]
+stream = ExtResource("3_fyi6v")
+
+[node name="ThrustSoundInitial" type="AudioStreamPlayer" parent="." unique_id=145745199]
+stream = ExtResource("4_7l7dh")
+volume_db = -6.0

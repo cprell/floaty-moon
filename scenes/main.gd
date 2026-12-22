@@ -59,9 +59,9 @@ func on_timer_timeout():
 
 
 func on_difficulty_timer_timeout():
-	timer.wait_time = timer.wait_time - timer.wait_time * 0.1
+	timer.wait_time = timer.wait_time - timer.wait_time * 0.05
 	Global.score_bonus += 1
-	Global.obstacle_speed *= 1.1
+	Global.obstacle_speed *= 1.05
 	Global.difficulty_increased.emit()
 
 func spawn_obstacle():
