@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://c53p6st80t2ql"]
+
+[ext_resource type="FontFile" uid="uid://t68vt6xm41a2" path="res://assets/fonts/monogram.ttf" id="1_7egdk"]
+
+[resource]
+default_font = ExtResource("1_7egdk")

@@ -3,12 +3,34 @@
 [ext_resource type="Script" uid="uid://h0wiarwgf4t" path="res://scenes/main.gd" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://yj12djp3vko0" path="res://scenes/moon.tscn" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://daq7pfiarir0b" path="res://scenes/floor.tscn" id="3_sugp2"]
+[ext_resource type="Theme" uid="uid://c53p6st80t2ql" path="res://assets/themes/theme.tres" id="4_tbgi4"]
+[ext_resource type="Script" uid="uid://blwvs7e5ggf1i" path="res://scenes/hud.gd" id="4_tefeu"]
+[ext_resource type="Texture2D" uid="uid://bkssc6jcxvo6k" path="res://assets/bg.png" id="6_tefeu"]
+[ext_resource type="AudioStream" uid="uid://b6ljci0tr21aa" path="res://assets/music/001.ogg" id="7_choun"]
+[ext_resource type="AudioStream" uid="uid://cufgww5bkndet" path="res://assets/music/002.ogg" id="8_ya4ey"]
+[ext_resource type="AudioStream" uid="uid://b00eh7lx4hbx3" path="res://assets/music/003.ogg" id="9_eb6dy"]
+[ext_resource type="AudioStream" uid="uid://bdqhvmbvbdr7a" path="res://assets/music/004.ogg" id="10_trceg"]
+[ext_resource type="Script" uid="uid://cxp6gj8vphe1p" path="res://scenes/music.gd" id="11_ya4ey"]
 
-[node name="Main" type="Node2D" unique_id=294225253 node_paths=PackedStringArray("timer", "moon")]
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_tefeu"]
+stream_count = 4
+stream_0/stream = ExtResource("7_choun")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("8_ya4ey")
+stream_1/volume = -6.4
+stream_2/stream = ExtResource("9_eb6dy")
+stream_2/volume = -7.2
+stream_3/stream = ExtResource("10_trceg")
+stream_3/volume = -8.8
+
+[node name="Main" type="Node2D" unique_id=294225253 node_paths=PackedStringArray("timer", "moon", "hud", "difficulty_timer", "run_timer")]
 process_mode = 3
 script = ExtResource("1_o5qli")
 timer = NodePath("Timer")
 moon = NodePath("Moon")
+hud = NodePath("HUD")
+difficulty_timer = NodePath("DifficultyTimer")
+run_timer = NodePath("RunTimer")
 
 [node name="Moon" parent="." unique_id=1212047423 instance=ExtResource("2_0wfyh")]
 position = Vector2(30, 90)
@@ -27,3 +49,50 @@ position = Vector2(10, -11)
 [node name="DifficultyTimer" type="Timer" parent="." unique_id=1898586336]
 wait_time = 4.0
 autostart = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=6460366 node_paths=PackedStringArray("score", "time")]
+script = ExtResource("4_tefeu")
+score = NodePath("Score")
+time = NodePath("Time")
+
+[node name="Score" type="Label" parent="HUD" unique_id=751164226]
+offset_left = 5.0
+offset_right = 53.0
+offset_bottom = 23.0
+theme = ExtResource("4_tbgi4")
+text = "Score: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Time" type="Label" parent="HUD" unique_id=1885736058]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -53.0
+offset_right = -5.0
+offset_bottom = 23.0
+grow_horizontal = 0
+size_flags_horizontal = 4
+theme = ExtResource("4_tbgi4")
+text = "Time: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RunTimer" type="Timer" parent="." unique_id=1298597743]
+process_mode = 1
+autostart = true
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=63207441]
+process_mode = 3
+z_index = -10
+repeat_size = Vector2(320, 0)
+autoscroll = Vector2(-20, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=504159890]
+position = Vector2(160, 91)
+texture = ExtResource("6_tefeu")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1733397470]
+stream = SubResource("AudioStreamSynchronized_tefeu")
+bus = &"Music"
+script = ExtResource("11_ya4ey")
